@@ -1,0 +1,99 @@
+
+[
+  {
+    "id": "trj-crd",
+    "name": "Tarjeta de crédito",
+    "description": "Tarjeta de consumo bajo modalidad de crédito",
+    "logo": "",
+    "date_release": "2026-12-01",
+    "date_revision": "2027-12-01"
+  },
+  {
+    "id": "cta-ahr",
+    "name": "Cuenta de ahorros",
+    "description": "Cuenta para ahorro personal",
+    "logo": "",
+    "date_release": "2026-12-02",
+    "date_revision": "2027-12-02"
+  },
+  {
+    "id": "trj-dbt",
+    "name": "Tarjeta de débito",
+    "description": "Tarjeta para compras y retiros",
+    "logo": "",
+    "date_release": "2026-12-03",
+    "date_revision": "2027-12-03"
+  },
+  {
+    "id": "crd-per",
+    "name": "Crédito personal",
+    "description": "Financiamiento para gastos personales",
+    "logo": "",
+    "date_release": "2026-12-04",
+    "date_revision": "2027-12-04"
+  },
+  {
+    "id": "crd-hip",
+    "name": "Crédito hipotecario",
+    "description": "Financiamiento para adquisición de vivienda",
+    "logo": "",
+    "date_release": "2026-12-05",
+    "date_revision": "2027-12-05"
+  },
+  {
+    "id": "dep-plz",
+    "name": "Depósito a plazo",
+    "description": "Inversión con rendimiento a plazo fijo",
+    "logo": "",
+    "date_release": "2026-12-06",
+    "date_revision": "2027-12-06"
+  },
+  {
+    "id": "cta-crr",
+    "name": "Cuenta corriente",
+    "description": "Cuenta para operaciones financieras",
+    "logo": "",
+    "date_release": "2026-12-07",
+    "date_revision": "2027-12-07"
+  },
+  {
+    "id": "crd-veh",
+    "name": "Crédito vehicular",
+    "description": "Financiamiento para compra de vehículos",
+    "logo": "",
+    "date_release": "2026-12-08",
+    "date_revision": "2027-12-08"
+  },
+  {
+    "id": "seg-vid",
+    "name": "Seguro de vida",
+    "description": "Protección financiera familiar",
+    "logo": "",
+    "date_release": "2026-12-09",
+    "date_revision": "2027-12-09"
+  },
+  {
+    "id": "crd-edu",
+    "name": "Crédito educativo",
+    "description": "Financiamiento para estudios superiores",
+    "logo": "",
+    "date_release": "2026-12-10",
+    "date_revision": "2027-12-10"
+  },
+  {
+    "id": "mic-crd",
+    "name": "Microcrédito",
+    "description": "Financiamiento para pequeños negocios",
+    "logo": "",
+    "date_release": "2026-12-11",
+    "date_revision": "2027-12-11"
+  },
+  {
+    "id": "inv-fnd",
+    "name": "Fondo de inversión",
+    "description": "Alternativa de inversión financiera",
+    "logo": "",
+    "date_release": "2026-12-12",
+    "date_revision": "2027-12-12"
+  }
+]

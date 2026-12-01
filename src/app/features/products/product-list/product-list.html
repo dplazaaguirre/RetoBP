@@ -1,0 +1,153 @@
+
+<main class="products-page">
+
+  @if (isMockMode) {
+    <p class="mock-notice">
+      Modo demostración: datos simulados.
+    </p>
+  }
+
+  
+    <div class="products-toolbar">
+
+    <input
+        #searchInput
+        type="search"
+        class="search-input"
+        placeholder="Search..."
+        aria-label="Buscar productos financieros"
+        [value]="searchTerm()"
+        [disabled]="isLoading() || !!errorMessage()"
+        (input)="onSearchChange(searchInput.value)"
+    />
+
+    </div>
+
+  
+  <section class="products-card" aria-label="Productos financieros">
+
+    @if (isLoading()) {
+
+      <div class="status-message" role="status">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Cargando productos financieros...</p>
+      </div>
+
+    } @else if (errorMessage()) {
+
+      <div class="status-message error-message" role="alert">
+        <p>{{ errorMessage() }}</p>
+
+        <button
+          type="button"
+          class="retry-button"
+          (click)="loadProducts()">
+          Reintentar
+        </button>
+      </div>
+
+    } @else {
+
+      <div class="table-container">
+
+        <table class="products-table">
+
+          <thead>
+            <tr>
+              <th scope="col">Logo</th>
+              <th scope="col">Nombre del producto</th>
+              <th scope="col">Descripción</th>
+              <th scope="col">Fecha de liberación</th>
+              <th scope="col">Fecha de reestructuración</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (product of visibleProducts(); track product.id) {
+
+              <tr>
+                <td>
+                  <div class="product-logo">
+
+                    @if (product.logo) {
+                      <img
+                        [src]="product.logo"
+                        [alt]="'Logo de ' + product.name"
+                        loading="lazy" />
+                    } @else {
+                      <span aria-hidden="true">
+                        {{ product.name.slice(0, 2).toUpperCase() }}
+                      </span>
+                    }
+
+                  </div>
+                </td>
+
+                <td>{{ product.name }}</td>
+
+                <td>{{ product.description }}</td>
+
+                <td>
+                  {{ product.date_release | date:'dd/MM/yyyy':'UTC' }}
+                </td>
+
+                <td>
+                  {{ product.date_revision | date:'dd/MM/yyyy':'UTC' }}
+                </td>
+              </tr>
+
+            } @empty {
+            <tr>
+                <td colspan="5" class="empty-message">
+
+                @if (products().length === 0) {
+                    No hay productos financieros disponibles.
+                } @else {
+                    No se encontraron productos para tu búsqueda.
+                }
+
+                </td>
+            </tr>
+           } 
+
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      
+    <footer class="table-footer">
+
+    <span aria-live="polite">
+        {{ resultsCount() }}
+        {{ resultsCount() === 1 ? 'Resultado' : 'Resultados' }}
+    </span>
+
+    <select
+        #pageSizeSelect
+        class="page-size-select"
+        aria-label="Cantidad de registros"
+        [value]="pageSize()"
+        (change)="onPageSizeChange(pageSizeSelect.value)"
+    >
+
+        @for (size of pageSizeOptions; track size) {
+        <option [value]="size">
+            {{ size }}
+        </option>
+        }
+
+    </select>
+
+    </footer>
+
+
+    }
+
+  </section>
+
+</main>
+

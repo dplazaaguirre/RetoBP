@@ -1,0 +1,5 @@
+### Obtener productos financieros
+
+GET https://tribu-ti-staffing-desarrollo-afangwbmcrhucqfh.z01.azurefd.net/ipf-msa-productosfinancieros/bp/products
+authorId: 8261047
+Accept: application/json
