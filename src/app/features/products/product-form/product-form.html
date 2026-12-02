@@ -1,0 +1,252 @@
+
+<main class="form-page">
+
+     @if (isMockMode) {
+    <p class="mock-notice">
+      Modo demostración: datos simulados.
+    </p>
+  }
+  
+  <a routerLink="/products" class="back-link">
+    ← Volver al listado
+  </a>
+
+  <section class="form-card">
+
+    <h1 class="form-title">
+      {{ isEditMode()
+        ? 'Formulario de Edición'
+        : 'Formulario de Registro' }}
+    </h1>
+
+    @if (isLoading()) {
+
+      <p class="status-message" role="status">
+        Cargando producto...
+      </p>
+
+    } @else {
+
+      @if (errorMessage()) {
+
+        <p class="general-error" role="alert">
+          {{ errorMessage() }}
+        </p>
+
+      }
+
+      <form
+        [formGroup]="productForm"
+        (ngSubmit)="submitForm()"
+      >
+
+        <fieldset [disabled]="isSaving()">
+
+          <div class="form-grid">
+
+            <!-- ID -->
+            <div class="form-field">
+
+              <label for="id">ID</label>
+
+              <input
+                id="id"
+                type="text"
+                formControlName="id"
+                [class.invalid]="hasError('id')"
+              />
+
+              @if (controls.id.pending) {
+
+                <small class="pending-message">
+                  Verificando disponibilidad...
+                </small>
+
+              }
+
+              @if (hasError('id')) {
+
+                <small class="field-error">
+                  {{ getErrorMessage('id') }}
+                </small>
+
+                @if (
+                  controls.id.hasError(
+                    'idVerificationFailed'
+                  )
+                ) {
+
+                  <button
+                    type="button"
+                    (click)="retryIdVerification()"
+                  >
+                    Reintentar verificación
+                  </button>
+
+                }
+
+              }
+
+            </div>
+
+            <!-- Nombre -->
+            <div class="form-field">
+
+              <label for="name">Nombre</label>
+
+              <input
+                id="name"
+                type="text"
+                formControlName="name"
+                [class.invalid]="hasError('name')"
+              />
+
+              @if (hasError('name')) {
+
+                <small class="field-error">
+                  {{ getErrorMessage('name') }}
+                </small>
+
+              }
+
+            </div>
+
+            <!-- Descripción -->
+            <div class="form-field">
+
+              <label for="description">
+                Descripción
+              </label>
+
+              <input
+                id="description"
+                type="text"
+                formControlName="description"
+                [class.invalid]="hasError('description')"
+              />
+
+              @if (hasError('description')) {
+
+                <small class="field-error">
+                  {{ getErrorMessage('description') }}
+                </small>
+
+              }
+
+            </div>
+
+            <!-- Logo -->
+            <div class="form-field">
+
+              <label for="logo">Logo (URL o ruta de imagen)</label>
+
+              <input
+                id="logo"
+                type="url"
+                formControlName="logo"
+                placeholder="/images/gold.svg o https://ejemplo.com/logo.png"
+                [class.invalid]="hasError('logo')"
+              />
+
+              @if (hasError('logo')) {
+
+                <small class="field-error">
+                  {{ getErrorMessage('logo') }}
+                </small>
+
+              }
+
+            </div>
+
+            <!-- Fecha de liberación -->
+            <div class="form-field">
+
+              <label for="date_release">
+                Fecha de liberación
+              </label>
+
+              <input
+                id="date_release"
+                type="date"
+                formControlName="date_release"
+                [min]="today"
+                [class.invalid]="hasError('date_release')"
+              />
+
+              @if (hasError('date_release')) {
+
+                <small class="field-error">
+                  {{ getErrorMessage('date_release') }}
+                </small>
+
+              }
+
+            </div>
+
+            <!-- Fecha de revisión -->
+            <div class="form-field">
+
+              <label for="date_revision">
+                Fecha de revisión
+              </label>
+
+              <input
+                id="date_revision"
+                type="date"
+                formControlName="date_revision"
+              />
+
+              @if (
+                productForm.hasError(
+                  'invalidRevisionDate'
+                )
+              ) {
+
+                <small class="field-error">
+                  La fecha debe ser un año posterior
+                  a la fecha de liberación.
+                </small>
+
+              }
+
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="resetForm()"
+            >
+              Reiniciar
+            </button>
+
+            <button
+              type="submit"
+              class="primary-button"
+              [disabled]="
+                productForm.invalid ||
+                productForm.pending ||
+                isSaving()
+              "
+            >
+              {{ isSaving()
+                ? 'Guardando...'
+                : isEditMode()
+                  ? 'Guardar'
+                  : 'Agregar' }}
+            </button>
+
+          </div>
+
+        </fieldset>
+
+      </form>
+
+    }
+
+  </section>
+
+</main>

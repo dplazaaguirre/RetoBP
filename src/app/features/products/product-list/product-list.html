@@ -7,7 +7,13 @@
     </p>
   }
 
-  
+  @if (successMessage()) {
+
+  <p class="success-message" role="status">
+    {{ successMessage() }}
+  </p>
+
+}
     <div class="products-toolbar">
 
     <input
@@ -20,6 +26,13 @@
         [disabled]="isLoading() || !!errorMessage()"
         (input)="onSearchChange(searchInput.value)"
     />
+
+    <a
+      routerLink="/products/new"
+      class="add-button"
+    >
+      Agregar
+    </a>
 
     </div>
 
@@ -59,6 +72,7 @@
               <th scope="col">Descripción</th>
               <th scope="col">Fecha de liberación</th>
               <th scope="col">Fecha de reestructuración</th>
+              <th scope="col" aria-label="Acciones"></th>
             </tr>
           </thead>
 
@@ -95,11 +109,55 @@
                 <td>
                   {{ product.date_revision | date:'dd/MM/yyyy':'UTC' }}
                 </td>
+                
+              <td class="actions-cell">
+
+                <div class="actions-menu">
+
+                  <button
+                    type="button"
+                    class="menu-button"
+                    [attr.aria-label]="'Acciones de ' + product.name"
+                    [attr.aria-expanded]="activeMenuId() === product.id"
+                    (click)="toggleMenu(product.id)"
+                  >
+                    &#8942;
+                  </button>
+
+                  @if (activeMenuId() === product.id) {
+
+                    <div class="dropdown-menu">
+
+                      <a
+                        [routerLink]="[
+                          '/products/edit',
+                          product.id
+                        ]"
+                        (click)="closeMenu()"
+                      >
+                        Editar
+                      </a>
+
+                      <button
+                        type="button"
+                        (click)="openDeleteModal(product)"
+                      >
+                        Eliminar
+                      </button>
+
+                    </div>
+
+                  }
+
+                </div>
+
+              </td>
+
               </tr>
 
             } @empty {
             <tr>
-                <td colspan="5" class="empty-message">
+                <td colspan="6" class="empty-message">
 
                 @if (products().length === 0) {
                     No hay productos financieros disponibles.
@@ -148,6 +206,62 @@
     }
 
   </section>
+
+
+<dialog
+  #deleteDialog
+  class="delete-dialog"
+  aria-labelledby="delete-title"
+  (cancel)="onDeleteDialogCancel($event)"
+>
+
+  @if (selectedProduct(); as product) {
+
+    <div class="dialog-content">
+
+      <p id="delete-title">
+        ¿Estás seguro de eliminar el producto
+        <strong>{{ product.name }}</strong>?
+      </p>
+
+      @if (deleteError()) {
+
+        <p class="field-error" role="alert">
+          {{ deleteError() }}
+        </p>
+
+      }
+
+    </div>
+
+    <div class="dialog-actions">
+
+      <button
+        type="button"
+        class="cancel-button"
+        [disabled]="isDeleting()"
+        (click)="closeDeleteModal()"
+      >
+        Cancelar
+      </button>
+
+      <button
+        type="button"
+        class="confirm-button"
+        [disabled]="isDeleting()"
+        (click)="confirmDelete()"
+      >
+        {{ isDeleting()
+          ? 'Eliminando...'
+          : 'Eliminar' }}
+      </button>
+
+    </div>
+
+  }
+
+</dialog>
+
 
 </main>
 

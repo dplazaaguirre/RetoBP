@@ -1,0 +1,156 @@
+
+.form-page {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+.form-card {
+  background-color: #ffffff;
+  margin-top: 20px;
+}
+
+.form-title {
+  margin: 0;
+  padding: 24px 16px;
+  border-bottom: 1px solid #d6d6d6;
+  font-size: 25px;
+  text-align: center;
+  color: #262626;
+}
+
+form {
+  padding: 32px;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-field input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #999999;
+  border-radius: 4px;
+  padding: 10px;
+  background-color: #ffffff;
+  font-size: 14px;
+}
+
+.form-field input:disabled {
+  background-color: #f0f0f0;
+  color: #777777;
+  border-color: #dddddd;
+  cursor: not-allowed;
+}
+
+.form-field input.invalid {
+  border-color: #d92d20;
+  outline-color: #d92d20;
+}
+
+.field-error {
+  color: #d92d20;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pending-message {
+  color: #666666;
+  font-size: 12px;
+}
+
+.general-error {
+  padding: 14px;
+  margin: 16px 32px 0;
+  background-color: #fff0f0;
+  color: #b42318;
+  border-radius: 4px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.primary-button,
+.secondary-button {
+  border: none;
+  border-radius: 4px;
+  min-width: 120px;
+  padding: 15px 22px;
+  color: #0f265c;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-button {
+  background-color: #ffdd00;
+}
+
+.secondary-button {
+  background-color: #e9ecf3;
+}
+
+.primary-button:disabled {
+  background-color: #fff1a0;
+  color: #777777;
+  cursor: not-allowed;
+}
+
+.back-link {
+  color: #0f265c;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.status-message {
+  text-align: center;
+  padding: 32px;
+}
+
+.mock-notice {
+  background-color: #fff8d6;
+  color: #665500;
+  padding: 12px;
+  font-size: 13px;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  form {
+    padding: 20px;
+  }
+
+  .form-actions {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
