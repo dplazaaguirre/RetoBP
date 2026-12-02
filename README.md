@@ -42,5 +42,6 @@ To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use th
 
 ```bash
 npm test
+npm test --coverage
 ```
 
